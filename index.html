@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour Khady... ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --pink: #ff4d6d;
+            --dark-red: #800e13;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: fixed;
+            color: var(--pink);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 4s linear forwards;
+        }
+
+        @keyframes float {
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            width: 85%;
+            max-width: 450px;
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        h2 { 
+            color: var(--dark-red); 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 1.8rem; 
+            margin-top: 0;
+        }
+        
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.4s ease; }
+
+        .btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+            touch-action: manipulation;
+        }
+
+        #non-btn { 
+            display: inline-block;
+            transition: 0.2s; 
+            position: relative;
+        }
+
+        .letter { 
+            text-align: justify; 
+            line-height: 1.7; 
+            color: #444; 
+            font-size: 0.95rem; 
+            border-top: 2px solid var(--bg); 
+            border-bottom: 2px solid var(--bg);
+            padding: 15px 0;
+            margin: 15px 0;
+        }
+
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            animation: shake 2s infinite;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #surprise-result { display: none; font-size: 40px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-red);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveAudio" loop>
+        <source src="https://www.mboxdrive.com/perfect_piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <div class="step active" id="step0">
+            <h2>Coucou Khady Dieng... ✨</h2>
+            <p>La dernière fois, les mots m'ont un peu manqué. Alors j'ai préféré t'écrire quelques lignes de code...</p>
+            <button class="btn" onclick="demarrer()">Ouvrir mon message</button>
+        </div>
+
+        <div class="step" id="step1">
+            <h2>On recommence sur de bonnes bases ? 😊</h2>
+            <div style="min-height: 100px; padding-top: 20px;">
+                <button class="btn" onclick="suivant(2)">D'accord !</button>
+                <button class="btn" id="non-btn" onmouseover="fuir()" onclick="fuir()">Même pas en rêve</button>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>Question 1</h2>
+            <p class="question-text">Savais-tu qu'un simple regard de ta part peut me faire perdre mes moyens ?</p>
+            <button class="btn" onclick="suivant(3)">Je m'en doutais 😂</button>
+            <button class="btn" onclick="suivant(3)">C'est mignon...</button>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>Question 2</h2>
+            <p class="question-text">Si je te propose de repartir de zéro, tu dirais ?</p>
+            <button class="btn" onclick="suivant(4)">Pourquoi pas...</button>
+            <button class="btn" onclick="suivant(4)">On verra bien !</button>
+        </div>
+
+        <div class="step" id="step4">
+            <h2>Juste pour toi Khady... 🌹</h2>
+            <div class="letter">
+                <strong>Chère Khady Dieng,</strong><br><br>
+                On dit souvent que la première impression est la bonne, mais j'espère sincèrement qu'on pourra faire mentir ce proverbe. <br><br>
+                Quand je t'ai abordée, j'étais sans doute un peu maladroit, mais c'est parce que ton aura impose un respect et une admiration que je n'ai pas su gérer. Tu as ce mélange de grâce et de caractère qui m'a tout de suite captivé.<br><br>
+                <span style="color: var(--pink);">✨ Ma promesse :</span><br>
+                Je ne cherche pas à précipiter les choses, juste à te montrer que derrière mes mots un peu brouillons, il y a une envie sincère de découvrir la personne exceptionnelle que tu es. Laisse-moi une chance de te décrocher un vrai sourire, le reste n'est que du bonus.<br><br>
+                <strong>Baye kbr ❤️</strong>
+            </div>
+            <button class="btn" onclick="suivant(5)" style="background: gold; color: black;">Ton chocolat t'attend 🍫</button>
+        </div>
+
+        <div class="step" id="step5">
+            <h2>Pour adoucir ta journée !</h2>
+            <div class="gift-box" id="box" onclick="ouvrir()">🎁</div>
+             <div id="surprise-result">
+                💐🍫🌹<br>
+                <p style="font-size: 1.2rem;">Fleurs et Chocolats pour mon crush !</p>
+                <div class="applause-text">👏 BRAVO MA BELLE ! 👏</div>
+                <p style="font-size: 1rem;">suis pas entrain de drager juste pour le fannn si j'amais sa se passe mallll!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function demarrer() {
+            const audio = document.getElementById('loveAudio');
+            audio.play().catch(e => console.log("Audio bloqué"));
+            suivant(1);
+        }
+
+        function suivant(n) {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+            explosion();
+        }
+
+        function fuir() {
+            const btn = document.getElementById('non-btn');
+            const x = Math.random() * 140 - 70;
+            const y = Math.random() * 140 - 70;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            coeur();
+        }
+
+        function ouvrir() {
+            document.getElementById('box').style.display = 'none';
+            document.getElementById('surprise-result').style.display = 'block';
+            for(let i=0; i<40; i++) setTimeout(coeur, i*50);
+        }
+
+        function coeur() {
+            const h = document.createElement('div');
+            h.classList.add('floating-heart');
+            const icons = ['❤️', '🍫', '🌹', '✨'];
+            h.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '100vh';
+            h.style.fontSize = '24px';
+            h.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+
+        function explosion() {
+            for(let i=0; i<8; i++) coeur();
+        }
+
+        setInterval(() => { if(Math.random() > 0.8) coeur(); }, 1000);
+    </script>
+</body>
+</html>
